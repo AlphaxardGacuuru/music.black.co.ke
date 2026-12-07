@@ -40,7 +40,7 @@ const USER_CHANNEL_BUG =
 const SEEDED_MEDIA_BUG =
 	"the seeded posts, videos, audios and karaokes point at media the factories never create (e.g. /storage/video-thumbnails/1.jpg), so they answer 403"
 const GUEST_AUTH_BUG =
-	"AppContext (resources/js/contexts/AppContext.tsx) fetches /api/auth even with no token, so guests log 401s (retried 3 times)"
+	"AppContext (resources/js/contexts/AppContext.tsx) fetches /api/auth even with no token, so guests log a 401"
 
 const SIGNED_IN_BUGS: Record<string, string> = {
 	"/": SEEDED_MEDIA_BUG,
