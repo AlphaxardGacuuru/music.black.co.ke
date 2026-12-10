@@ -9,6 +9,7 @@ import {
 	Send,
 	ShieldCheck,
 	Telescope,
+	UserPlus,
 	Users,
 } from "lucide-react"
 import { Link } from "@/components/ui/link"
@@ -34,6 +35,7 @@ const ADMIN_ITEMS = [
 	{ title: "Dashboard", href: "/admin/dashboard", icon: LayoutDashboard },
 	{ title: "Users", href: "/admin/users", icon: Users },
 	{ title: "Logins", href: "/admin/logins", icon: LogIn },
+	{ title: "Referrals", href: "/admin/referrals", icon: UserPlus },
 	{ title: "Music", href: "/admin/music", icon: Music },
 	{ title: "Payouts", href: "/admin/kopokopo-transfers", icon: Send },
 	{ title: "AI agents", href: "/admin/ai-agents", icon: Bot },

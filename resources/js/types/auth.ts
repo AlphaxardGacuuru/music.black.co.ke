@@ -37,6 +37,8 @@ export type User = {
 	boughtVideos?: number
 	audios?: number
 	boughtAudios?: number
+	/** How many people signed up through this user's referral link. */
+	referralsCount?: number
 	created_at: string
 	updated_at: string
 	[key: string]: unknown

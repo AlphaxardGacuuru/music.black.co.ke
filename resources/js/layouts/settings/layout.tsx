@@ -27,6 +27,11 @@ const sidebarNavItems: NavItem[] = [
         href: editAppearance(),
         icon: null,
     },
+    {
+        title: 'Referrals',
+        href: '/settings/referrals',
+        icon: null,
+    },
 ];
 
 // Song payouts are only for musicians.

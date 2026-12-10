@@ -19,6 +19,7 @@ class AdminNewUserSignupNotification extends Notification implements ShouldQueue
 
     public function __construct(
         protected User $newUser,
+        protected ?User $referrer = null,
     ) {}
 
     /**
@@ -31,7 +32,13 @@ class AdminNewUserSignupNotification extends Notification implements ShouldQueue
 
     protected function bodyLine(): string
     {
-        return "New user signed up: {$this->newUser->name} ({$this->newUser->email}).";
+        $line = "New user signed up: {$this->newUser->name} ({$this->newUser->email}).";
+
+        if ($this->referrer) {
+            $line .= " Referred by {$this->referrer->name}.";
+        }
+
+        return $line;
     }
 
     public function toWebPush($notifiable, $notification): WebPushMessage

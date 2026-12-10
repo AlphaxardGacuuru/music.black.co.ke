@@ -1,6 +1,7 @@
 import { useState } from "react"
 import { Button } from "@/components/ui/button"
 import { Spinner } from "@/components/ui/spinner"
+import { withReferralCode } from "@/lib/referral"
 
 type Props = {
 	href?: string
@@ -19,7 +20,7 @@ export default function GoogleLoginButton({
 			disabled={loading}
 			asChild>
 			<a
-				href={href}
+				href={withReferralCode(href)}
 				onClick={(event) => {
 					if (loading) {
 						event.preventDefault()

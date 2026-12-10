@@ -33,7 +33,8 @@ class UserService extends Service
 		}
 
 		return $query
-			->withCount('pushSubscriptions')
+			->withCount(['pushSubscriptions', 'referralsMade'])
+			->with('referral.referrer:id,name')
 			->orderBy('id', 'DESC')
 			->paginate($request->integer('per_page', 15));
 	}

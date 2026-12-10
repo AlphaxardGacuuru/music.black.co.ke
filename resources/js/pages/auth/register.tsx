@@ -12,6 +12,7 @@ import axios from "@/lib/axios"
 import toast from "@/lib/toast"
 import { invalidateAuth } from "@/middleware/auth"
 import { login } from "@/routes"
+import { clearReferralCode, storedReferralCode } from "@/lib/referral"
 import { store } from "@/routes/register"
 
 export default function Register() {
@@ -33,10 +34,15 @@ export default function Register() {
 			.request({
 				url,
 				method,
-				data: { ...Object.fromEntries(fd), device_name: "web" },
+				data: {
+					...Object.fromEntries(fd),
+					device_name: "web",
+					ref: storedReferralCode(),
+				},
 			})
 			.then((response) => {
 				setLocalStorage("sanctumToken", response.data.data)
+				clearReferralCode()
 				invalidateAuth()
 				toast.success("Welcome to Black Music")
 				navigate({ to: "/" })

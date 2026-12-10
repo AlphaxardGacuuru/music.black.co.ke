@@ -2,6 +2,7 @@
 
 namespace App\Http\Services;
 
+use App\Models\Referral;
 use App\Models\User;
 use App\Notifications\WelcomeNotification;
 use Illuminate\Auth\Events\Registered;
@@ -13,15 +14,19 @@ use Laravel\Socialite\Contracts\User as SocialiteUser;
 class AuthService extends Service
 {
 	/**
-	 * Create an account from the name/email/password signup form.
+	 * Create an account from the name/email/password signup form, crediting
+	 * the referrer (the "ref" in their shared link), if any. The referral is
+	 * recorded before Registered fires, so the signup notifications see it.
 	 */
-	public function register(string $name, string $email, string $password): User
+	public function register(string $name, string $email, string $password, ?string $referrerId = null): User
 	{
 		$user = new User;
 		$user->name = $name;
 		$user->email = $email;
 		$user->password = Hash::make($password);
 		$user->save();
+
+		Referral::record($referrerId, $user);
 
 		$user->notify(new WelcomeNotification);
 		event(new Registered($user));
@@ -31,9 +36,10 @@ class AuthService extends Service
 
 	/**
 	 * Find the local account for a social login (by provider id, then by
-	 * email) and sync its details, or create one if this is a new user.
+	 * email) and sync its details, or create one if this is a new user. Only
+	 * a new account is credited to the referrer.
 	 */
-	public function findOrCreateFromSocialite(SocialiteUser $socialUser): User
+	public function findOrCreateFromSocialite(SocialiteUser $socialUser, ?string $referrerId = null): User
 	{
 		$avatarUrl = $socialUser->getAvatar();
 
@@ -77,6 +83,8 @@ class AuthService extends Service
 		$user->email_verified_at = now();
 		$user->password = Hash::make(Str::random(40));
 		$user->save();
+
+		Referral::record($referrerId, $user);
 
 		$user->notify(new WelcomeNotification);
 		event(new Registered($user));

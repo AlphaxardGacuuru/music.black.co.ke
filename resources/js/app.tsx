@@ -33,6 +33,7 @@ import AdminLayout from "@/layouts/admin/layout"
 import { AppProvider } from "@/contexts/AppContext"
 import { AudioPlayerProvider } from "@/contexts/AudioPlayerContext"
 import { discoverPageRoutes } from "@/router/page-routes"
+import { captureReferralCode } from "@/lib/referral"
 import NotFound from "@/components/not-found"
 
 // ─── Types ───────────────────────────────────────────────────────────────────
@@ -299,6 +300,7 @@ if ("serviceWorker" in navigator) {
 }
 
 initializeTheme()
+captureReferralCode()
 
 configureEcho({
 	broadcaster: "reverb",

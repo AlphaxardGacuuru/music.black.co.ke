@@ -31,12 +31,14 @@ class RegisteredUserController extends Controller
             'email' => 'required|string|email|max:255|unique:users',
             'password' => ['required', 'confirmed', Rules\Password::defaults()],
             'device_name' => 'required|string|max:255',
+            'ref' => 'nullable|string|max:255',
         ]);
 
         $user = $this->authService->register(
             $request->name,
             $request->email,
             $request->password,
+            $request->input('ref'),
         );
 
         Auth::login($user);

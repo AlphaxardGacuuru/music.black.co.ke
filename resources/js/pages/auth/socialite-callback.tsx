@@ -2,6 +2,7 @@ import { useEffect, useState } from "react"
 import { useNavigate } from "@tanstack/react-router"
 import toast from "@/lib/toast"
 import { useApp } from "@/contexts/AppContext"
+import { clearReferralCode } from "@/lib/referral"
 import { invalidateAuth } from "@/middleware/auth"
 import { CheckCircle2, Circle } from "lucide-react"
 
@@ -79,6 +80,7 @@ export default function SocialiteCallback() {
 
 			if (token) {
 				setLocalStorage("sanctumToken", token)
+				clearReferralCode()
 				invalidateAuth()
 				toast.success(message ?? "Logged in")
 				navigate({ to: "/" })
