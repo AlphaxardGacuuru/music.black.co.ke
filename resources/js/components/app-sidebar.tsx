@@ -18,6 +18,7 @@ import { NavFooter } from "@/components/nav-footer"
 import { AVATAR_ALIGNED_ITEM, NavUser } from "@/components/nav-user"
 import { useApp } from "@/contexts/AppContext"
 import { useCurrentUrl } from "@/hooks/use-current-url"
+import { useSocialFeatureEnabled } from "@/queries/social-features"
 import { usePwaInstall } from "@/hooks/use-pwa-install"
 import { ADMIN_EMAIL } from "@/middleware/auth"
 import { toUrl } from "@/lib/utils"
@@ -96,7 +97,15 @@ export function AppSidebar() {
 	const { currentUrl } = useCurrentUrl()
 	const isAdmin = auth?.email === ADMIN_EMAIL
 	const isMusician = auth?.accountType === "musician"
-	const allNavItems = [...mainNavItems, ...discoverNavItems, ...studioNavItems]
+	const chatsEnabled = useSocialFeatureEnabled("chats")
+	const visibleDiscoverNavItems = discoverNavItems.filter(
+		(item) => chatsEnabled || item.href !== "/chat"
+	)
+	const allNavItems = [
+		...mainNavItems,
+		...visibleDiscoverNavItems,
+		...studioNavItems,
+	]
 	const activeNavHref = findActiveNavHref(currentUrl, allNavItems)
 
 	const renderItems = (items: NavItem[]) =>
@@ -152,7 +161,7 @@ export function AppSidebar() {
 				</SidebarGroup>
 				<SidebarGroup className="px-2 py-0">
 					<SidebarGroupLabel>Discover</SidebarGroupLabel>
-					<SidebarMenu>{renderItems(discoverNavItems)}</SidebarMenu>
+					<SidebarMenu>{renderItems(visibleDiscoverNavItems)}</SidebarMenu>
 				</SidebarGroup>
 				{isMusician && (
 					<SidebarGroup className="px-2 py-0">

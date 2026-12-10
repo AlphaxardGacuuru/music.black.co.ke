@@ -19,8 +19,12 @@ use Illuminate\Support\Facades\Route;
 // Public reads
 Route::apiResource('posts', PostController::class)->only(['index', 'show']);
 Route::apiResource('post-comments', PostCommentController::class)->only(['index', 'show']);
-Route::apiResource('stories', StoryController::class)->only(['index', 'show']);
-Route::apiResource('chats', ChatController::class)->only(['index', 'show']);
+Route::apiResource('stories', StoryController::class)
+    ->only(['index', 'show'])
+    ->middleware('feature:stories');
+Route::apiResource('chats', ChatController::class)
+    ->only(['index', 'show'])
+    ->middleware('feature:chats');
 Route::apiResource('search', SearchController::class)->only(['index']);
 
 // Posts
@@ -32,17 +36,24 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::apiResource('post-comments', PostCommentController::class)->only(['store', 'destroy']);
     Route::apiResource('post-comment-likes', PostCommentLikeController::class)->only(['store']);
     Route::apiResource('polls', PollController::class)->only(['store']);
-    Route::apiResource('stories', StoryController::class)->only(['store', 'destroy']);
+    Route::apiResource('stories', StoryController::class)
+        ->only(['store', 'destroy'])
+        ->middleware('feature:stories');
     Route::apiResource('follows', FollowController::class)->only(['store']);
-    Route::apiResource('chats', ChatController::class)->only(['store', 'destroy']);
+    Route::apiResource('chats', ChatController::class)
+        ->only(['store', 'destroy'])
+        ->middleware('feature:chats');
     Route::apiResource('search', SearchController::class)->only(['store', 'destroy']);
 
     // Posts
     Route::put('posts/mute/{username}', [PostController::class, 'mute']);
 
     // Stories
-    Route::post('stories/seen/{id}', [StoryController::class, 'seen']);
-    Route::put('stories/mute/{username}', [StoryController::class, 'mute']);
+    Route::middleware('feature:stories')
+        ->group(function () {
+            Route::post('stories/seen/{id}', [StoryController::class, 'seen']);
+            Route::put('stories/mute/{username}', [StoryController::class, 'mute']);
+        });
 
     // Filepond
     Route::prefix('filepond')
@@ -53,11 +64,15 @@ Route::middleware('auth:sanctum')->group(function () {
             Route::delete('posts/{id}', 'destroyPostMedia');
 
             // Chat
-            Route::post('chats', 'storeChatMedia');
-            Route::delete('chats/{id}', 'deleteChatMedia');
+            Route::post('chats', 'storeChatMedia')
+                ->middleware('feature:chats');
+            Route::delete('chats/{id}', 'deleteChatMedia')
+                ->middleware('feature:chats');
 
             // Story
-            Route::post('stories', 'storeStory');
-            Route::delete('stories/{id}', 'deleteStory');
+            Route::post('stories', 'storeStory')
+                ->middleware('feature:stories');
+            Route::delete('stories/{id}', 'deleteStory')
+                ->middleware('feature:stories');
         });
 });

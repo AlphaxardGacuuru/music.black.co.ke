@@ -11,10 +11,11 @@ import Axios from "@/lib/axios"
 import { Head } from "@/lib/spa"
 import { socialKeys, useChatThreads } from "@/queries/social"
 import type { Profile } from "@/types/social"
+import { SocialFeatureGate } from "@/components/social/social-feature-gate"
 
 const PLACEHOLDERS = [1, 2, 3, 4, 5]
 
-export default function ChatIndex() {
+function ChatIndexPage() {
 	const queryClient = useQueryClient()
 	const threads = useChatThreads()
 
@@ -101,5 +102,13 @@ export default function ChatIndex() {
 				</Link>
 			</FloatingActions>
 		</>
+	)
+}
+
+export default function ChatIndex() {
+	return (
+		<SocialFeatureGate feature="chats">
+			<ChatIndexPage />
+		</SocialFeatureGate>
 	)
 }

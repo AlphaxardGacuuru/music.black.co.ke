@@ -20,6 +20,7 @@ import {
 	useStories,
 	useVideos,
 } from "@/queries/feed"
+import { useSocialFeatureEnabled } from "@/queries/social-features"
 
 const PLACEHOLDERS = [1, 2, 3, 4, 5]
 
@@ -34,8 +35,10 @@ export function HomeFeed() {
 	const [hasNewPosts, setHasNewPosts] = useState(false)
 	const [deletedIds, setDeletedIds] = useState<string[]>([])
 
+	const storiesEnabled = useSocialFeatureEnabled("stories")
+	const chatsEnabled = useSocialFeatureEnabled("chats")
 	const posts = usePosts()
-	const stories = useStories()
+	const stories = useStories(storiesEnabled)
 	const videos = useVideos()
 	const artists = useArtists()
 
@@ -134,27 +137,29 @@ export function HomeFeed() {
 
 			{/* Stories and posts */}
 			<main className="min-w-0 space-y-6">
-				<section>
-					<h2 className="mb-3 font-semibold">Stories</h2>
-					<div className="-mx-4 flex snap-x gap-3 overflow-x-auto px-4 [scrollbar-width:none] lg:mx-0 lg:px-0">
-						{stories.isPending &&
-							PLACEHOLDERS.map((key) => (
-								<Skeleton
-									key={key}
-									className="aspect-9/16 w-28 shrink-0 rounded-2xl sm:w-32"
+				{storiesEnabled && (
+					<section>
+						<h2 className="mb-3 font-semibold">Stories</h2>
+						<div className="-mx-4 flex snap-x gap-3 overflow-x-auto px-4 [scrollbar-width:none] lg:mx-0 lg:px-0">
+							{stories.isPending &&
+								PLACEHOLDERS.map((key) => (
+									<Skeleton
+										key={key}
+										className="aspect-9/16 w-28 shrink-0 rounded-2xl sm:w-32"
+									/>
+								))}
+							{stories.data?.map((story) => (
+								<StoryCard
+									key={story.id}
+									story={story}
 								/>
 							))}
-						{stories.data?.map((story) => (
-							<StoryCard
-								key={story.id}
-								story={story}
-							/>
-						))}
-						{stories.data?.length === 0 && (
-							<p className="text-sm text-muted-foreground">No stories yet.</p>
-						)}
-					</div>
-				</section>
+							{stories.data?.length === 0 && (
+								<p className="text-sm text-muted-foreground">No stories yet.</p>
+							)}
+						</div>
+					</section>
+				)}
 
 				<section className="space-y-2">
 					{posts.isPending &&
@@ -229,14 +234,16 @@ export function HomeFeed() {
 				<FloatingActions>
 					{isMusician && (
 						<>
-							<Link
-								href="/story/create"
-								variant="outline"
-								size="icon"
-								aria-label="Create story"
-								className="size-12 backdrop-blur-sm">
-								<Camera className="size-5" />
-							</Link>
+							{storiesEnabled && (
+								<Link
+									href="/story/create"
+									variant="outline"
+									size="icon"
+									aria-label="Create story"
+									className="size-12 backdrop-blur-sm">
+									<Camera className="size-5" />
+								</Link>
+							)}
 							<Link
 								href="/post/create"
 								variant="outline"
@@ -247,14 +254,16 @@ export function HomeFeed() {
 							</Link>
 						</>
 					)}
-					<Link
-						href="/chat"
-						variant="outline"
-						size="icon"
-						aria-label="Chat"
-						className="size-12 backdrop-blur-sm">
-						<MessageSquare className="size-5" />
-					</Link>
+					{chatsEnabled && (
+						<Link
+							href="/chat"
+							variant="outline"
+							size="icon"
+							aria-label="Chat"
+							className="size-12 backdrop-blur-sm">
+							<MessageSquare className="size-5" />
+						</Link>
+					)}
 				</FloatingActions>
 			)}
 		</div>

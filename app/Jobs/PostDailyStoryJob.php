@@ -2,6 +2,7 @@
 
 namespace App\Jobs;
 
+use App\Services\SocialFeatures;
 use App\Services\Stories\DailyStoryPoster;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Queue\Queueable;
@@ -24,8 +25,12 @@ class PostDailyStoryJob implements ShouldQueue
      */
     public int $timeout = 600;
 
-    public function handle(DailyStoryPoster $poster): void
+    public function handle(DailyStoryPoster $poster, SocialFeatures $features): void
     {
+        if (! $features->enabled(SocialFeatures::STORIES)) {
+            return;
+        }
+
         $poster->run();
     }
 }

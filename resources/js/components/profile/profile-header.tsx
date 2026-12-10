@@ -13,6 +13,7 @@ import { useInitials } from "@/hooks/use-initials"
 import toast from "@/lib/toast"
 import { apiErrorMessage, feedKeys } from "@/queries/feed"
 import { socialActions, socialKeys } from "@/queries/social"
+import { useSocialFeatureEnabled } from "@/queries/social-features"
 import type { Profile } from "@/types/social"
 
 /**
@@ -29,6 +30,7 @@ export function ProfileHeader({ user }: { user: Profile }) {
 	const [following, setFollowing] = useState(false)
 
 	const isOwn = auth?.username === user.username
+	const chatsEnabled = useSocialFeatureEnabled("chats")
 	const canBeFollowed = !isOwn && user.username !== "@blackmusic"
 
 	const onFollow = () => {
@@ -120,7 +122,7 @@ export function ProfileHeader({ user }: { user: Profile }) {
 								Edit profile
 							</Link>
 						)}
-						{!isOwn && auth && (
+						{!isOwn && auth && chatsEnabled && (
 							<Link
 								href={`/chat/${user.username}/view`}
 								variant="outline"

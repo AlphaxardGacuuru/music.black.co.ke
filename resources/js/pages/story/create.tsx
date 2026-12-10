@@ -12,6 +12,7 @@ import toast from "@/lib/toast"
 import { apiErrorMessage, feedKeys } from "@/queries/feed"
 import { socialActions } from "@/queries/social"
 import type { StoryUpload } from "@/types/social"
+import { SocialFeatureGate } from "@/components/social/social-feature-gate"
 
 const MAX_SEGMENTS = 10
 
@@ -19,7 +20,7 @@ const MAX_SEGMENTS = 10
  * Upload one or more images or short videos (each becomes a segment of the
  * story) and an optional caption.
  */
-export default function StoryCreate() {
+function StoryCreatePage() {
 	const navigate = useNavigate()
 	const queryClient = useQueryClient()
 	const [uploads, setUploads] = useState<string[]>([])
@@ -122,5 +123,13 @@ export default function StoryCreate() {
 				</GlassCard>
 			</div>
 		</>
+	)
+}
+
+export default function StoryCreate() {
+	return (
+		<SocialFeatureGate feature="stories">
+			<StoryCreatePage />
+		</SocialFeatureGate>
 	)
 }

@@ -15,6 +15,7 @@ use App\Http\Controllers\PushActionController;
 use App\Http\Controllers\PushSubscriptionController;
 use App\Http\Controllers\ReferralController;
 use App\Http\Controllers\SettingController;
+use App\Http\Controllers\SocialFeaturesController;
 use App\Http\Controllers\SupportTicketController;
 use App\Http\Controllers\UserController;
 use App\Http\Middleware\VerifyKopokopoSignature;
@@ -80,7 +81,11 @@ Route::middleware(['auth:sanctum', 'admin'])
         Route::post('kopokopo-recipients', [KopokopoRecipientController::class, 'store'])->name('kopokopo-recipients.store');
         Route::get('ai-agents', [AdminAiAgentsController::class, 'show'])->name('ai-agents.show');
         Route::put('ai-agents', [AdminAiAgentsController::class, 'update'])->name('ai-agents.update');
+        Route::put('social-features', [SocialFeaturesController::class, 'update'])->name('social-features.update');
     });
+
+// Whether stories and chats are switched on, so the app can hide them.
+Route::get('social-features', [SocialFeaturesController::class, 'show'])->name('social-features.show');
 
 // Public profiles, by "@username" or id, and musicians to discover.
 Route::get('users/{id}', [UserController::class, 'show'])->name('users.show');

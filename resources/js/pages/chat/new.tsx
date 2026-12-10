@@ -6,11 +6,12 @@ import { GlassCard } from "@/components/ui/glass-card"
 import { Skeleton } from "@/components/ui/skeleton"
 import { Head } from "@/lib/spa"
 import { useUsers } from "@/queries/social"
+import { SocialFeatureGate } from "@/components/social/social-feature-gate"
 
 const PLACEHOLDERS = [1, 2, 3, 4, 5]
 
 /** Pick someone to message. */
-export default function ChatNew() {
+function ChatNewPage() {
 	const [search, setSearch] = useState("")
 	const [name, setName] = useState("")
 
@@ -73,5 +74,13 @@ export default function ChatNew() {
 				</GlassCard>
 			</div>
 		</>
+	)
+}
+
+export default function ChatNew() {
+	return (
+		<SocialFeatureGate feature="chats">
+			<ChatNewPage />
+		</SocialFeatureGate>
 	)
 }

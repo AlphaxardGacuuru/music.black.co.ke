@@ -25,11 +25,12 @@ export function usePosts() {
 	})
 }
 
-export function useStories() {
+export function useStories(enabled = true) {
 	return useQuery({
 		queryKey: feedKeys.stories,
 		queryFn: () =>
 			Axios.get<Paginated<Story>>("api/stories").then((res) => res.data.data),
+		enabled,
 	})
 }
 

@@ -5,7 +5,10 @@ import { useShowsPlayerBar } from "@/components/audio/audio-player-bar"
 import { ChatBubble } from "@/components/chat/chat-bubble"
 import { UserAvatar } from "@/components/feed/user-avatar"
 import { PageHeader } from "@/components/social/page-header"
-import { SocialInput, type SocialInputValue } from "@/components/social/social-input"
+import {
+	SocialInput,
+	type SocialInputValue,
+} from "@/components/social/social-input"
 import { GlassCard } from "@/components/ui/glass-card"
 import { Skeleton } from "@/components/ui/skeleton"
 import { useApp } from "@/contexts/AppContext"
@@ -19,13 +22,14 @@ import {
 	useConversation,
 	useProfile,
 } from "@/queries/social"
+import { SocialFeatureGate } from "@/components/social/social-feature-gate"
 
 type PresenceMember = { id: string; name: string; username: string }
 
 /** How long "typing..." stays up after the last keystroke whisper. */
 const TYPING_TIMEOUT = 3000
 
-export default function ChatShow({ username }: { username: string }) {
+function ChatShowPage({ username }: { username: string }) {
 	const { auth } = useApp()
 	const showsPlayer = useShowsPlayerBar()
 	const queryClient = useQueryClient()
@@ -71,18 +75,21 @@ export default function ChatShow({ username }: { username: string }) {
 					setIsTyping(false)
 				}
 			})
-			.listenForWhisper("typing", (event: { username?: string; to?: string }) => {
-				if (event.username !== username || event.to !== auth?.username) {
-					return
-				}
+			.listenForWhisper(
+				"typing",
+				(event: { username?: string; to?: string }) => {
+					if (event.username !== username || event.to !== auth?.username) {
+						return
+					}
 
-				setIsTyping(true)
-				window.clearTimeout(typingTimer.current)
-				typingTimer.current = window.setTimeout(
-					() => setIsTyping(false),
-					TYPING_TIMEOUT
-				)
-			})
+					setIsTyping(true)
+					window.clearTimeout(typingTimer.current)
+					typingTimer.current = window.setTimeout(
+						() => setIsTyping(false),
+						TYPING_TIMEOUT
+					)
+				}
+			)
 
 		return () => {
 			window.clearTimeout(typingTimer.current)
@@ -156,7 +163,9 @@ export default function ChatShow({ username }: { username: string }) {
 								<span
 									className={cn(
 										"truncate text-xs font-normal",
-										isTyping || isOnline ? "text-primary" : "text-muted-foreground"
+										isTyping || isOnline
+											? "text-primary"
+											: "text-muted-foreground"
 									)}>
 									{isTyping ? "typing..." : isOnline ? "online" : username}
 								</span>
@@ -224,9 +233,7 @@ export default function ChatShow({ username }: { username: string }) {
 						className={cn(
 							"sticky z-30 mb-2 p-2 transition-[bottom] duration-300",
 							// Clear the mini player while it shows, then drop back down.
-							showsPlayer
-								? "bottom-44 md:bottom-22"
-								: "bottom-2 md:bottom-4"
+							showsPlayer ? "bottom-44 md:bottom-22" : "bottom-2 md:bottom-4"
 						)}>
 						<SocialInput
 							variant="bar"
@@ -240,5 +247,13 @@ export default function ChatShow({ username }: { username: string }) {
 				)}
 			</div>
 		</>
+	)
+}
+
+export default function ChatShow({ username }: { username: string }) {
+	return (
+		<SocialFeatureGate feature="chats">
+			<ChatShowPage username={username} />
+		</SocialFeatureGate>
 	)
 }

@@ -5,6 +5,7 @@ import { Spinner } from "@/components/ui/spinner"
 import { Head } from "@/lib/spa"
 import { useStories } from "@/queries/feed"
 import { useStory } from "@/queries/social"
+import { SocialFeatureGate } from "@/components/social/social-feature-gate"
 
 export const isPublic = true
 
@@ -12,7 +13,7 @@ export const isPublic = true
  * Plays the feed's stories full screen starting at this one. A story that
  * isn't in the feed (e.g. a shared link) plays on its own.
  */
-export default function StoryShow({ id }: { id: string }) {
+function StoryShowPage({ id }: { id: string }) {
 	const stories = useStories()
 	const inFeed = stories.data?.some((story) => story.id === id)
 	const single = useStory(id)
@@ -40,12 +41,22 @@ export default function StoryShow({ id }: { id: string }) {
 						<X className="size-6" />
 					</Link>
 					{failed ? (
-						<p className="text-sm text-white/70">This story has expired or was deleted.</p>
+						<p className="text-sm text-white/70">
+							This story has expired or was deleted.
+						</p>
 					) : (
 						<Spinner />
 					)}
 				</div>
 			)}
 		</>
+	)
+}
+
+export default function StoryShow({ id }: { id: string }) {
+	return (
+		<SocialFeatureGate feature="stories">
+			<StoryShowPage id={id} />
+		</SocialFeatureGate>
 	)
 }
