@@ -19,6 +19,7 @@ import { GlassCard } from "@/components/ui/glass-card"
 import { Link } from "@/components/ui/link"
 import { Head } from "@/lib/spa"
 import { useApp } from "@/contexts/AppContext"
+import LegalLinks from "@/components/legal/legal-links"
 import { ScrollToTopButton } from "@/components/scroll-to-top-button"
 
 const features = [
@@ -284,6 +285,10 @@ export default function Welcome() {
 					</div>
 				</div>
 			</section>
+
+			<footer className="relative z-10 px-4 py-8">
+				<LegalLinks />
+			</footer>
 		</div>
 	)
 }

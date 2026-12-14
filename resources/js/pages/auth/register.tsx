@@ -4,6 +4,7 @@ import { useNavigate } from "@tanstack/react-router"
 import { LoaderCircle } from "lucide-react"
 import GoogleLoginButton from "@/components/google-login-button"
 import InputError from "@/components/input-error"
+import TermsConsent from "@/components/legal/terms-consent"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Link } from "@/components/ui/link"
@@ -21,9 +22,19 @@ export default function Register() {
 
 	const [processing, setProcessing] = useState(false)
 	const [errors, setErrors] = useState<Record<string, string>>({})
+	const [termsAccepted, setTermsAccepted] = useState(false)
+
+	const termsError = "Please accept the Terms of Service and Privacy Policy to continue."
 
 	function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
 		event.preventDefault()
+
+		if (!termsAccepted) {
+			setErrors({ terms: termsError })
+
+			return
+		}
+
 		setProcessing(true)
 		setErrors({})
 		const fd = new FormData(event.currentTarget)
@@ -38,6 +49,7 @@ export default function Register() {
 					...Object.fromEntries(fd),
 					device_name: "web",
 					ref: storedReferralCode(),
+					terms: termsAccepted,
 				},
 			})
 			.then((response) => {
@@ -79,7 +91,10 @@ export default function Register() {
 			<Head title="Create an account" />
 
 			<div className="flex flex-col gap-6">
-				<GoogleLoginButton />
+				<GoogleLoginButton
+					blocked={!termsAccepted}
+					onBlocked={() => setErrors({ terms: termsError })}
+				/>
 
 				<div className="flex items-center gap-3 text-xs text-muted-foreground">
 					<span className="h-px flex-1 bg-border" />
@@ -138,6 +153,17 @@ export default function Register() {
 						/>
 						<InputError message={errors.password_confirmation} />
 					</div>
+
+					{/* Terms Start */}
+					<TermsConsent
+						checked={termsAccepted}
+						onCheckedChange={(checked) => {
+							setTermsAccepted(checked)
+							setErrors((current) => ({ ...current, terms: "" }))
+						}}
+						error={errors.terms}
+					/>
+					{/* Terms End */}
 
 					<Button
 						className="w-full"

@@ -4,6 +4,7 @@ import { BackdropLines } from "@/components/backdrop-lines"
 import { FloatingUserAvatar } from "@/components/floating-user-avatar"
 import InstallAppOnboardingModal from "@/components/install-app-onboarding-modal"
 import PermissionsOnboardingModal from "@/components/permissions-onboarding-modal"
+import TermsAcceptanceModal from "@/components/legal/terms-acceptance-modal"
 import { SidebarProvider } from "@/components/ui/sidebar"
 import type { AppVariant } from "@/types"
 
@@ -26,10 +27,7 @@ export function AppShell({ children, variant = "sidebar" }: Props) {
 				{children}
 				{shouldRenderFloatingAvatar && <FloatingUserAvatar />}
 				{auth && (
-					<>
-						<InstallAppOnboardingModal />
-						<PermissionsOnboardingModal />
-					</>
+					<OnboardingModals mustAcceptTerms={Boolean(auth.mustAcceptTerms)} />
 				)}
 			</div>
 		)
@@ -43,11 +41,22 @@ export function AppShell({ children, variant = "sidebar" }: Props) {
 				{/* {shouldRenderFloatingAvatar && <FloatingUserAvatar />} */}
 			</SidebarProvider>
 			{auth && (
-				<>
-					<InstallAppOnboardingModal />
-					<PermissionsOnboardingModal />
-				</>
+				<OnboardingModals mustAcceptTerms={Boolean(auth.mustAcceptTerms)} />
 			)}
 		</div>
+	)
+}
+
+/** The terms come first: the other onboarding prompts wait until they're accepted. */
+function OnboardingModals({ mustAcceptTerms }: { mustAcceptTerms: boolean }) {
+	if (mustAcceptTerms) {
+		return <TermsAcceptanceModal />
+	}
+
+	return (
+		<>
+			<InstallAppOnboardingModal />
+			<PermissionsOnboardingModal />
+		</>
 	)
 }

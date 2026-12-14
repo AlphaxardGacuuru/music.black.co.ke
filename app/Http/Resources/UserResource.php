@@ -59,6 +59,7 @@ class UserResource extends JsonResource
                 "roleNames" => [["userId" => $this->id, "roleNames" => $this->getRoleNames()]],
                 "permissions" => $this->getAllPermissions()->pluck('name')->unique()->values(),
                 "twoFactorEnabled" => $this->hasTwoFactorEnabled(),
+                "mustAcceptTerms" => ! $this->hasAcceptedCurrentTerms(),
                 "pushSubscriptionsCount" => $this->push_subscriptions_count ?? $this->pushSubscriptions()->count(),
                 "referralsCount" => $this->referrals_made_count ?? $this->referralsMade()->count(),
                 // Who this user is credited to as a referral, for the admin users page.

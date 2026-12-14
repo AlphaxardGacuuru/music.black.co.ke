@@ -59,6 +59,16 @@ class User extends Authenticatable implements CanResetPassword, MustVerifyEmail
     ];
 
     /**
+     * Whether the user has accepted the current Terms of Service and
+     * Privacy Policy (see config/legal.php).
+     */
+    public function hasAcceptedCurrentTerms(): bool
+    {
+        return $this->terms_accepted_at !== null
+            && $this->terms_accepted_at->gte(config('legal.terms_updated_at'));
+    }
+
+    /**
      * The attributes that should be cast.
      *
      * @var array<string, string>
@@ -68,6 +78,7 @@ class User extends Authenticatable implements CanResetPassword, MustVerifyEmail
         'email_verified_at' => 'datetime',
         'verified' => 'boolean',
         'last_active_at' => 'datetime',
+        'terms_accepted_at' => 'datetime',
         'updated_at' => 'datetime:d M Y',
         'created_at' => 'datetime:d M Y h:i:s',
     ];

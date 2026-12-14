@@ -4,6 +4,7 @@ import { useNavigate } from "@tanstack/react-router"
 import { LoaderCircle } from "lucide-react"
 import GoogleLoginButton from "@/components/google-login-button"
 import InputError from "@/components/input-error"
+import LegalLinks from "@/components/legal/legal-links"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Link } from "@/components/ui/link"
@@ -160,6 +161,8 @@ export default function Login({
 						Create an account
 					</Link>
 				</div>
+
+				<LegalLinks notice="By continuing, you agree to our" />
 			</div>
 
 			{status && (

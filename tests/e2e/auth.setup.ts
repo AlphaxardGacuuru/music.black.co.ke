@@ -17,7 +17,10 @@ setup("signs in the smoke test user", async ({ page }) => {
 			'"name" => "E2E Smoke Test",',
 			'"email_verified_at" => now(),',
 			`"password" => Illuminate\\Support\\Facades\\Hash::make("${E2E_PASSWORD}"),`,
-			"]);",
+			"])",
+			// Accepted terms, so the terms prompt doesn't cover the pages.
+			'->forceFill(["terms_accepted_at" => now()])',
+			"->save();",
 		].join(" ")}'`,
 		{ stdio: "inherit" }
 	)

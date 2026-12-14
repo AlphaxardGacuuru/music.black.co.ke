@@ -24,6 +24,7 @@ class AuthService extends Service
 		$user->name = $name;
 		$user->email = $email;
 		$user->password = Hash::make($password);
+		$user->terms_accepted_at = now();
 		$user->save();
 
 		Referral::record($referrerId, $user);
@@ -82,6 +83,8 @@ class AuthService extends Service
 		$user->avatar = $avatarUrl;
 		$user->email_verified_at = now();
 		$user->password = Hash::make(Str::random(40));
+		// Signing up with Google means agreeing to the terms shown next to the button.
+		$user->terms_accepted_at = now();
 		$user->save();
 
 		Referral::record($referrerId, $user);

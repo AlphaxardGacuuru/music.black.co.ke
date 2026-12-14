@@ -25,6 +25,7 @@ class ReferralTest extends TestCase
             'password' => 'password',
             'password_confirmation' => 'password',
             'device_name' => 'test-device',
+            'terms' => true,
             ...$attributes,
         ])
             ->assertOk();

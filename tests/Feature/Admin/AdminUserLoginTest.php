@@ -80,6 +80,7 @@ class AdminUserLoginTest extends TestCase
             'password' => 'password',
             'password_confirmation' => 'password',
             'device_name' => 'test',
+            'terms' => true,
         ])
             ->assertSuccessful();
 

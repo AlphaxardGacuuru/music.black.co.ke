@@ -5,10 +5,15 @@ import { withReferralCode } from "@/lib/referral"
 
 type Props = {
 	href?: string
+	/** Stops the redirect (e.g. until the terms are accepted) and calls onBlocked instead. */
+	blocked?: boolean
+	onBlocked?: () => void
 }
 
 export default function GoogleLoginButton({
 	href = "login/google/redirect",
+	blocked = false,
+	onBlocked,
 }: Props) {
 	const [loading, setLoading] = useState(false)
 
@@ -24,6 +29,13 @@ export default function GoogleLoginButton({
 				onClick={(event) => {
 					if (loading) {
 						event.preventDefault()
+
+						return
+					}
+
+					if (blocked) {
+						event.preventDefault()
+						onBlocked?.()
 
 						return
 					}

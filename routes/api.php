@@ -17,6 +17,7 @@ use App\Http\Controllers\ReferralController;
 use App\Http\Controllers\SettingController;
 use App\Http\Controllers\SocialFeaturesController;
 use App\Http\Controllers\SupportTicketController;
+use App\Http\Controllers\TermsAcceptanceController;
 use App\Http\Controllers\UserController;
 use App\Http\Middleware\VerifyKopokopoSignature;
 use Illuminate\Http\Request;
@@ -62,6 +63,9 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::post('onboarding/install', [OnboardingController::class, 'completeInstall']);
     Route::post('onboarding/permissions', [OnboardingController::class, 'completePermissions']);
     Route::post('onboarding/pwa-installed', [OnboardingController::class, 'recordPwaInstalled']);
+
+    Route::post('terms/accept', [TermsAcceptanceController::class, 'store'])
+        ->name('terms.accept');
 });
 
 Route::middleware(['auth:sanctum', 'admin'])

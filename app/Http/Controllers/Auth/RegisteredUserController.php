@@ -32,6 +32,9 @@ class RegisteredUserController extends Controller
             'password' => ['required', 'confirmed', Rules\Password::defaults()],
             'device_name' => 'required|string|max:255',
             'ref' => 'nullable|string|max:255',
+            'terms' => 'accepted',
+        ], [
+            'terms.accepted' => 'Please accept the Terms of Service and Privacy Policy to continue.',
         ]);
 
         $user = $this->authService->register(

@@ -16,6 +16,8 @@ export type User = {
 	verified?: boolean
 	email_verified_at: string | null
 	twoFactorEnabled?: boolean
+	/** True until the user accepts the current terms (existing users are asked again). */
+	mustAcceptTerms?: boolean
 	settings?: UserSettings | null
 	// Music profile (UserResource).
 	accountType?: "normal" | "musician"
