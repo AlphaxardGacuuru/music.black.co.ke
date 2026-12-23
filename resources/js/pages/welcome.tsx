@@ -78,6 +78,27 @@ const forMusicians = [
 	},
 ]
 
+function MusicPhoto({
+	src,
+	alt,
+	className,
+	eager = false,
+}: {
+	src: string
+	alt: string
+	className?: string
+	eager?: boolean
+}) {
+	return (
+		<img
+			src={src}
+			alt={alt}
+			loading={eager ? "eager" : "lazy"}
+			className={`size-full rounded-3xl object-cover shadow-xl ring-1 ring-black/5 ${className ?? ""}`}
+		/>
+	)
+}
+
 export default function Welcome() {
 	const { auth } = useApp()
 
@@ -177,8 +198,27 @@ export default function Welcome() {
 				</div>
 			</section>
 
-			<section className="relative z-10 mx-auto max-w-xl px-4 pb-20 sm:px-6">
-				<GlassCard className="flex items-center gap-4 rounded-3xl p-4 sm:gap-5 sm:p-5">
+			<section className="relative z-10 mx-auto max-w-4xl px-4 pb-24 sm:px-6 lg:px-8">
+				<div className="grid h-96 grid-cols-2 grid-rows-2 gap-4 sm:h-120">
+					<MusicPhoto
+						src="/img/landing/singer-on-stage.webp"
+						alt="A singer with a raised hand performing on a smoky stage"
+						className="row-span-2"
+						eager
+					/>
+					<MusicPhoto
+						src="/img/landing/vintage-microphone.webp"
+						alt="A vintage microphone under warm stage lights"
+						eager
+					/>
+					<MusicPhoto
+						src="/img/landing/headphones.webp"
+						alt="A pair of black headphones on a yellow background"
+						eager
+					/>
+				</div>
+
+				<GlassCard className="relative mx-auto -mt-12 flex max-w-md items-center gap-4 rounded-3xl p-4 shadow-xl sm:gap-5 sm:p-5">
 					<div className="flex size-16 shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-lg shadow-primary/30 sm:size-20">
 						<Disc3 className="size-10 animate-[spin_4s_linear_infinite] motion-reduce:animate-none sm:size-12" />
 					</div>
@@ -242,6 +282,36 @@ export default function Welcome() {
 						</li>
 					))}
 				</ol>
+			</section>
+
+			<section className="relative z-10 mx-auto max-w-6xl px-4 pb-24 sm:px-6 lg:px-8">
+				<div className="relative overflow-hidden rounded-3xl">
+					<div className="grid h-72 grid-cols-2 sm:h-80">
+						<img
+							src="/img/landing/recording-studio.webp"
+							alt="A home recording studio with guitars on the wall"
+							loading="lazy"
+							className="size-full object-cover"
+						/>
+						<img
+							src="/img/landing/concert-crowd.webp"
+							alt="A crowd making a heart with their hands at a concert"
+							loading="lazy"
+							className="size-full object-cover"
+						/>
+					</div>
+					<div className="absolute inset-0 flex items-end bg-linear-to-t from-black/80 via-black/40 to-transparent p-6 sm:p-10">
+						<div className="max-w-xl space-y-2 text-white">
+							<h2 className="text-2xl font-semibold sm:text-3xl">
+								From the studio to the crowd.
+							</h2>
+							<p className="text-white/85">
+								Record it, post it and watch your fans find it, play it and pay
+								for it, all in one place.
+							</p>
+						</div>
+					</div>
+				</div>
 			</section>
 
 			<section className="relative z-10 border-y border-border/60 bg-background/60 backdrop-blur-sm">
