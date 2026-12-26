@@ -31,7 +31,7 @@ export function MusicianGate({ children }: { children: ReactNode }) {
 				</div>
 				<Link
 					href="/settings/profile"
-					variant="solid">
+					variant="outline">
 					Become a musician
 				</Link>
 			</GlassCard>

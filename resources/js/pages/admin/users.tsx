@@ -104,7 +104,7 @@ function KopokopoRecipientCell({
 
 	return (
 		<Button
-			variant="outline"
+			variant="muted"
 			size="sm"
 			disabled={addRecipient.isPending}
 			onClick={handleClick}>
@@ -169,7 +169,7 @@ function ReferredByCell({ user }: { user: AdminUser }) {
 			onOpenChange={handleOpenChange}>
 			<DialogTrigger asChild>
 				<Button
-					variant="outline"
+					variant="muted"
 					size="sm">
 					Set referrer
 				</Button>

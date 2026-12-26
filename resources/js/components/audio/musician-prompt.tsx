@@ -17,7 +17,7 @@ export function MusicianPrompt({ kind = "audio" }: { kind?: "audio" | "video" })
 			</p>
 			<Link
 				href="/settings/profile"
-				variant="solid"
+				variant="outline"
 				className="mt-5">
 				Become a musician
 			</Link>

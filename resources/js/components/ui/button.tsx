@@ -21,6 +21,9 @@ const buttonVariants = cva(
 					"border border-primary text-primary shadow-xs hover:bg-primary hover:text-primary-foreground",
 				secondary:
 					"bg-secondary text-secondary-foreground shadow-xs hover:bg-secondary/80",
+				// The filled alternative to the primary button (secondary is the
+				// same colour as cards and dialogs in dark mode).
+				muted: "bg-muted text-foreground shadow-xs hover:bg-muted/70",
 				ghost: "hover:bg-accent hover:text-accent-foreground",
 				transparent:
 					"text-card-foreground rounded-full border border-white/50 bg-transparent shadow-md backdrop-blur-xl backdrop-saturate-150 dark:border-white/16 dark:bg-transparent hover:backdrop-blur-3xl hover:shadow-xs",

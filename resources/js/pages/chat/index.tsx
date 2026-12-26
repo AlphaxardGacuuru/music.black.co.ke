@@ -94,7 +94,7 @@ function ChatIndexPage() {
 			<FloatingActions>
 				<Link
 					href="/chat/new"
-					variant="solid"
+					variant="outline"
 					size="lg"
 					className="h-12 gap-2 shadow-lg shadow-primary/30">
 					<SquarePen className="size-5" />

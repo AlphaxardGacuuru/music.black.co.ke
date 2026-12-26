@@ -192,7 +192,7 @@ export function HomeFeed() {
 
 					{posts.hasNextPage && (
 						<Button
-							variant="outline"
+							variant="muted"
 							className="w-full"
 							disabled={posts.isFetchingNextPage}
 							onClick={() => void posts.fetchNextPage()}>

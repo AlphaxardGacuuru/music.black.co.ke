@@ -77,7 +77,7 @@ export default function AudioStudio() {
 					</Link>
 					<Link
 						href="/audios/create"
-						variant="solid"
+						variant="outline"
 						size="sm">
 						<Upload />
 						Upload audio

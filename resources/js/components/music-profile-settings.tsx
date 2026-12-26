@@ -111,7 +111,7 @@ export default function MusicProfileSettings({ auth }: { auth: User }) {
 							open={confirmOpen}
 							onOpenChange={setConfirmOpen}>
 							<DialogTrigger asChild>
-								<Button variant="outline">Become a musician</Button>
+								<Button variant="muted">Become a musician</Button>
 							</DialogTrigger>
 							<DialogContent>
 								<DialogHeader>

@@ -58,7 +58,7 @@ function CartButtons({
 	return (
 		<div className="flex justify-between items-center">
 			<Button
-				variant={inCart ? "default" : "outline"}
+				variant={inCart ? "default" : "muted"}
 				size="icon"
 				className={compact ? "size-7" : "size-8"}
 				onClick={onToggle}

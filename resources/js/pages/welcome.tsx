@@ -135,13 +135,13 @@ export default function Welcome() {
 					{auth ? (
 						<Link
 							href="/"
-							variant="solid">
+							variant="outline">
 							Home
 						</Link>
 					) : (
 						<Link
 							href="/login"
-							variant="solid">
+							variant="outline">
 							Sign in
 						</Link>
 					)}
@@ -167,7 +167,7 @@ export default function Welcome() {
 				<div className="mt-8 flex flex-wrap justify-center gap-3">
 					<Link
 						href={primaryCta.href}
-						variant="solid"
+						variant="outline"
 						size="lg"
 						className="rounded-full px-8 shadow-lg shadow-primary/20">
 						{primaryCta.label}
@@ -327,7 +327,7 @@ export default function Welcome() {
 						</div>
 						<Link
 							href={auth ? "/" : "/login"}
-							variant="solid"
+							variant="outline"
 							size="lg"
 							className="gap-2 self-start rounded-full px-6 sm:self-auto">
 							Start uploading

@@ -197,7 +197,7 @@ function VideoPage({ video }: { video: VideoDetail }) {
 
 					<div className="flex flex-wrap items-center gap-2">
 						<Button
-							variant={hasLiked ? "default" : "outline"}
+							variant={hasLiked ? "default" : "muted"}
 							size="sm"
 							onClick={onLike}
 							aria-pressed={hasLiked}>
@@ -205,7 +205,7 @@ function VideoPage({ video }: { video: VideoDetail }) {
 							<span className="tabular-nums">{likes}</span>
 						</Button>
 						<Button
-							variant="outline"
+							variant="muted"
 							size="sm"
 							onClick={onShare}>
 							<Share2 className="size-4" />
@@ -224,7 +224,7 @@ function VideoPage({ video }: { video: VideoDetail }) {
 						{!fullAccess && (
 							<>
 								<Button
-									variant={cart.inCart ? "default" : "outline"}
+									variant={cart.inCart ? "default" : "muted"}
 									size="sm"
 									onClick={cart.onToggle}
 									aria-pressed={cart.inCart}>
@@ -308,7 +308,7 @@ function VideoPage({ video }: { video: VideoDetail }) {
 						{!isOwner && (
 							<Button
 								size="sm"
-								variant={hasFollowed ? "secondary" : "outline"}
+								variant={hasFollowed ? "secondary" : "muted"}
 								onClick={onFollow}>
 								{hasFollowed ? (
 									<>

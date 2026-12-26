@@ -8,6 +8,7 @@ import {
 } from "lucide-react"
 import { Head } from "@/lib/spa"
 import { Button } from "@/components/ui/button"
+import { Link } from "@/components/ui/link"
 import { usePwaInstall } from "@/hooks/use-pwa-install"
 
 // Contact links from music.black's /download page.
@@ -70,21 +71,18 @@ export default function GetApp() {
 						</p>
 						<div className="mt-3 flex justify-center gap-3">
 							{CONTACTS.map((contact) => (
-								<Button
+								<Link
 									key={contact.label}
-									asChild
+									href={contact.href}
 									variant="outline"
 									size="icon"
-									className="size-11 rounded-full">
-									<a
-										href={contact.href}
-										title={contact.label}
-										aria-label={contact.label}
-										target={contact.href.startsWith("http") ? "_blank" : undefined}
-										rel="noreferrer">
-										<contact.icon className="size-5" />
-									</a>
-								</Button>
+									className="size-11 rounded-full"
+									title={contact.label}
+									aria-label={contact.label}
+									target={contact.href.startsWith("http") ? "_blank" : undefined}
+									rel="noreferrer">
+									<contact.icon className="size-5" />
+								</Link>
 							))}
 						</div>
 					</div>

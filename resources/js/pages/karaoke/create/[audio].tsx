@@ -33,7 +33,7 @@ export default function KaraokeCreate({ audio }: { audio: string }) {
 					</p>
 					<Link
 						href="/karaoke/charts"
-						variant="solid">
+						variant="outline">
 						Back to karaoke
 					</Link>
 				</div>

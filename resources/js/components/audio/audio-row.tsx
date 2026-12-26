@@ -123,7 +123,7 @@ export function AudioRow({ audio, queue, rank, className }: Props) {
 			{showBuy && (
 				<div className="flex shrink-0 items-center gap-1.5">
 					<Button
-						variant={inCart ? "default" : "outline"}
+						variant={inCart ? "default" : "muted"}
 						size="icon"
 						className="size-8"
 						onClick={() => void toggleCart().catch(() => undefined)}

@@ -58,7 +58,7 @@ export function WithdrawDialog({
 
 				<DialogFooter>
 					<Button
-						variant="outline"
+						variant="muted"
 						disabled={isPending}
 						onClick={() => onOpenChange(false)}>
 						Cancel

@@ -233,7 +233,7 @@ export function PostCard({ post, onDeleted }: Props) {
 							return (
 								<Button
 									key={slot}
-									variant={votes[index] ? "default" : "outline"}
+									variant={votes[index] ? "default" : "muted"}
 									className="w-full justify-start normal-case"
 									onClick={() => onVote(index, parameter)}>
 									{parameter}

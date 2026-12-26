@@ -78,7 +78,7 @@ function Studio() {
 					</Link>
 					<Link
 						href="/videos/create"
-						variant="solid"
+						variant="outline"
 						size="sm">
 						<Upload className="size-4" />
 						Upload video

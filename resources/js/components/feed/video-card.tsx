@@ -66,7 +66,7 @@ export function VideoCard({ video }: { video: Video }) {
 				{!video.hasBoughtVideo && (
 					<div className="mt-2 flex items-center gap-1.5">
 						<Button
-							variant={inCart ? "default" : "outline"}
+							variant={inCart ? "default" : "muted"}
 							size="icon"
 							className="size-7"
 							onClick={() => void toggleCart().catch(() => undefined)}

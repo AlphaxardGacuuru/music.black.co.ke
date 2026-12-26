@@ -35,6 +35,7 @@ import { AudioPlayerProvider } from "@/contexts/AudioPlayerContext"
 import { discoverPageRoutes } from "@/router/page-routes"
 import { captureReferralCode } from "@/lib/referral"
 import NotFound from "@/components/not-found"
+import { MobileInstallGate } from "@/components/mobile-install-gate"
 
 // ─── Types ───────────────────────────────────────────────────────────────────
 
@@ -59,7 +60,7 @@ const GUEST_ONLY = new Set([
 	"auth/two-factor-challenge",
 ])
 
-const PUBLIC = new Set(["welcome", "auth/socialite-callback"])
+const PUBLIC = new Set(["welcome", "auth/socialite-callback", "auth/verify-email"])
 
 // A page module can also mark itself public (viewable by guests, like the
 // charts, songs and profiles) with `export const isPublic = true`.
@@ -95,7 +96,9 @@ function RootLayout() {
 			<AppProvider>
 				<AudioPlayerProvider>
 					<TooltipProvider delayDuration={0}>
-						<Outlet />
+						<MobileInstallGate>
+							<Outlet />
+						</MobileInstallGate>
 					</TooltipProvider>
 				</AudioPlayerProvider>
 				<Toaster />

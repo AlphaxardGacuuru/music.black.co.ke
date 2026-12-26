@@ -276,7 +276,7 @@ export default function Cart() {
 					</div>
 					{hasReceipt && (
 						<Button
-							variant="outline"
+							variant="muted"
 							size="sm"
 							className="shrink-0 gap-1.5"
 							onClick={() => setReceiptOpen(true)}>
@@ -440,7 +440,7 @@ export default function Cart() {
 											<p>Add your M-Pesa phone number to pay.</p>
 											<Link
 												href="/settings/profile"
-												variant="solid"
+												variant="outline"
 												size="sm">
 												Add phone number
 											</Link>

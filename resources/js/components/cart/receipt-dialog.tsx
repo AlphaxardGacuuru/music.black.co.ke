@@ -95,7 +95,7 @@ export function ReceiptDialog({ receipt, open, onOpenChange }: Props) {
 				<DialogFooter>
 					<Link
 						href="/library"
-						variant="solid">
+						variant="outline">
 						Go to library
 					</Link>
 				</DialogFooter>

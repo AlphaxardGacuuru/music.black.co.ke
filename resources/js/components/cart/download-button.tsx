@@ -27,7 +27,7 @@ export function DownloadButton({
 
 	return (
 		<Button
-			variant="outline"
+			variant="muted"
 			size="icon"
 			className="size-8"
 			disabled={busy}

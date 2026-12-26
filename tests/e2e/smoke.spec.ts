@@ -1,5 +1,6 @@
 import { existsSync } from "node:fs"
-import { expect, test } from "@playwright/test"
+import { devices } from "@playwright/test"
+import { expect, test } from "./installed-app"
 import type { Page } from "@playwright/test"
 
 /** Pages that need a signed in user. */
@@ -135,6 +136,37 @@ test.describe("signed out", () => {
 		await page.goto("/library")
 		await expect(page).toHaveURL(/\/login$/)
 	})
+})
+
+const SIGNED_IN = { storageState: "tests/e2e/.auth/user.json" }
+const INSTALL_HEADING = /Install Black Music to continue/
+
+test("signed in phones must install the app before using it in the browser", async ({ browser }) => {
+	const context = await browser.newContext({ ...devices["Galaxy S9+"], ...SIGNED_IN })
+	const page = await context.newPage()
+
+	await page.goto("/")
+	await expect(page.getByRole("heading", { name: INSTALL_HEADING })).toBeVisible()
+
+	await page.goto("/terms")
+	await expectAppRendered(page)
+	await expect(page.getByRole("heading", { name: INSTALL_HEADING })).toHaveCount(0)
+
+	await context.close()
+})
+
+test("signed out phones can use the app in the browser", async ({ browser }) => {
+	const context = await browser.newContext({
+		...devices["Galaxy S9+"],
+		storageState: { cookies: [], origins: [] },
+	})
+	const page = await context.newPage()
+
+	await page.goto("/login")
+	await expectAppRendered(page)
+	await expect(page.getByRole("heading", { name: INSTALL_HEADING })).toHaveCount(0)
+
+	await context.close()
 })
 
 test("the bottom nav moves between pages", async ({ page }) => {

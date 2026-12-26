@@ -393,7 +393,7 @@ function SongHeader({ audio, queue }: { audio: Audio; queue?: Audio[] }) {
 
 				{canDownload ? (
 					<Button
-						variant="outline"
+						variant="muted"
 						size="sm"
 						className="gap-1.5"
 						disabled={downloading}
@@ -404,7 +404,7 @@ function SongHeader({ audio, queue }: { audio: Audio; queue?: Audio[] }) {
 				) : (
 					<div className="flex items-center gap-1.5">
 						<Button
-							variant={inCart ? "default" : "outline"}
+							variant={inCart ? "default" : "muted"}
 							size="icon"
 							className="size-8"
 							onClick={() => void toggleCart().catch(() => undefined)}
@@ -483,7 +483,7 @@ function SongHeader({ audio, queue }: { audio: Audio; queue?: Audio[] }) {
 				{!isOwner && (
 					<Button
 						size="sm"
-						variant={hasFollowed ? "secondary" : "outline"}
+						variant={hasFollowed ? "secondary" : "muted"}
 						className="gap-1"
 						onClick={onFollow}>
 						{hasFollowed ? (

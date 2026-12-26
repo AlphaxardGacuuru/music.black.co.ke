@@ -65,7 +65,7 @@ export function MusicianRow({ artist }: { artist: Artist }) {
 			</Link>
 			<Button
 				size="sm"
-				variant={hasFollowed ? "secondary" : "outline"}
+				variant={hasFollowed ? "secondary" : "muted"}
 				className="h-7 gap-1 px-3 text-xs"
 				onClick={onFollow}>
 				{hasFollowed ? (

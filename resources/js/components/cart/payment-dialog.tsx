@@ -62,7 +62,7 @@ export function PaymentDialog({
 
 				<DialogFooter>
 					<Button
-						variant="outline"
+						variant="muted"
 						onClick={() => onOpenChange(false)}>
 						Close
 					</Button>

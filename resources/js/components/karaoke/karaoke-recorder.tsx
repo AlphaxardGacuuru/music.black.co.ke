@@ -586,8 +586,8 @@ export function KaraokeRecorder({ track }: { track: Audio }) {
 									Try again
 								</Button>
 								<Button
-									variant="outline"
-									className="border-white/30 bg-transparent text-white hover:bg-white/10 hover:text-white"
+									variant="muted"
+									className="bg-white/15 text-white hover:bg-white/25 hover:text-white"
 									onClick={() => setShowUpload(true)}>
 									<Upload className="size-4" />
 									Upload a video instead
@@ -631,9 +631,9 @@ export function KaraokeRecorder({ track }: { track: Audio }) {
 							{take.kind === "recording" && (
 								<Button
 									type="button"
-									variant="outline"
+									variant="muted"
 									disabled={posting}
-									className="border-white/30 bg-transparent text-white hover:bg-white/10 hover:text-white"
+									className="bg-white/15 text-white hover:bg-white/25 hover:text-white"
 									onClick={() => setStage("review")}>
 									Back
 								</Button>

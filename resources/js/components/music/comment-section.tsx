@@ -123,7 +123,7 @@ export function CommentSection({ kind, parentId, onChange, className }: Props) {
 
 			{comments.hasNextPage && (
 				<Button
-					variant="outline"
+					variant="muted"
 					className="w-full"
 					disabled={comments.isFetchingNextPage}
 					onClick={() => void comments.fetchNextPage()}>
