@@ -178,7 +178,7 @@ class UserService extends Service
 
 	public function updatePassword(User $user, string $password): void
 	{
-		$user->update(['password' => $password]);
+		$user->update(['password' => Hash::make($password)]);
 	}
 
 	/**
