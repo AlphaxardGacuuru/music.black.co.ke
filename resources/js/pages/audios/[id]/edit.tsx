@@ -9,13 +9,15 @@ import { useAudio } from "@/queries/audio"
 /** Edit a song (music.black's /audio/edit/:id). */
 export default function AudioEdit({ id }: { id: string }) {
 	const { auth } = useApp()
-	const query = useAudio(id)
-	const audio = query.data
+	const { data: cachedAudio, isFetchedAfterMount, isError } = useAudio(id)
+	// The form copies its values once, so it waits for this visit's data
+	// rather than starting from a cached copy that may predate the last save.
+	const audio = isFetchedAfterMount ? cachedAudio : undefined
 
 	return (
 		<div className="py-2 md:py-4">
 			<Head title={`Edit ${audio?.name ?? "audio"} | Black Music`} />
-			{query.isPending && (
+			{!audio && !isError && (
 				<GlassCard className="mx-auto w-full max-w-2xl space-y-4 p-5 md:p-8">
 					<Skeleton className="h-8 w-1/2" />
 					<Skeleton className="h-14 w-full" />
@@ -23,7 +25,7 @@ export default function AudioEdit({ id }: { id: string }) {
 					<Skeleton className="h-14 w-full" />
 				</GlassCard>
 			)}
-			{(query.isError || (audio && audio.username !== auth?.username)) && (
+			{(isError || (audio && audio.username !== auth?.username)) && (
 				<GlassCard className="mx-auto w-full max-w-md p-8 text-center">
 					<p className="font-semibold">You can only edit your own songs.</p>
 					<Link

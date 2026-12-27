@@ -16,7 +16,10 @@ export default function PostEdit({ id }: { id: string }) {
 	const { auth } = useApp()
 	const navigate = useNavigate()
 	const queryClient = useQueryClient()
-	const post = usePost(id)
+	const { data: cachedPost, isFetchedAfterMount, isError } = usePost(id)
+	// The input copies the text once, so it waits for this visit's data
+	// rather than starting from a cached copy that may predate the last save.
+	const post = isFetchedAfterMount ? cachedPost : undefined
 
 	const onSubmit = ({ text }: SocialInputValue) =>
 		socialActions
@@ -32,7 +35,7 @@ export default function PostEdit({ id }: { id: string }) {
 				throw error
 			})
 
-	const isOwner = post.data && post.data.username === auth?.username
+	const isOwner = post && post.username === auth?.username
 
 	return (
 		<>
@@ -43,31 +46,31 @@ export default function PostEdit({ id }: { id: string }) {
 					backHref={`/post/${id}/view`}
 				/>
 				<GlassCard className="space-y-4 p-4 sm:p-5">
-					{post.isPending && <Skeleton className="h-28 w-full rounded-2xl" />}
-					{post.isError && (
+					{!post && !isError && <Skeleton className="h-28 w-full rounded-2xl" />}
+					{isError && !post && (
 						<p className="text-sm text-muted-foreground">
 							This post could not be found.
 						</p>
 					)}
-					{post.data && !isOwner && (
+					{post && !isOwner && (
 						<p className="text-sm text-muted-foreground">
 							You can only edit your own posts.
 						</p>
 					)}
-					{post.data && isOwner && (
+					{post && isOwner && (
 						<>
 							<SocialInput
 								placeholder="What's on your mind?"
-								initialText={post.data.text ?? ""}
+								initialText={post.text ?? ""}
 								submitLabel="Save"
 								keepText
 								autoFocus
 								onSubmit={onSubmit}
 							/>
-							{post.data.media && (
+							{post.media && (
 								<div className="overflow-hidden rounded-2xl border border-border/60">
 									<FeedImage
-										src={post.data.media}
+										src={post.media}
 										className="max-h-80 w-full object-cover"
 									/>
 								</div>
