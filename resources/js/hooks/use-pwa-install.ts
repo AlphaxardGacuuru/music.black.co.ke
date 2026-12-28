@@ -21,9 +21,9 @@ function notify(): void {
 	listeners.forEach((listener) => listener())
 }
 
-// Distinct from the onboarding modal's installOnboardedAt flag (set on
-// dismiss and on "nothing to prompt for" too, not just real installs);
-// this only ever fires from the browser's own appinstalled event or an
+// Distinct from the legacy installOnboardedAt flag (which was also set on
+// dismiss and on "nothing to prompt for", not just real installs); this
+// only ever fires from the browser's own appinstalled event or an
 // "accepted" prompt outcome, so the admin users table can trust it as a
 // genuine installed signal. Guarded so a redundant appinstalled-after-
 // accepted firing (common) doesn't send the request twice.

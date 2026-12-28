@@ -2,7 +2,6 @@ import { useApp } from "@/contexts/AppContext"
 import type { ReactNode } from "react"
 import { BackdropLines } from "@/components/backdrop-lines"
 import { FloatingUserAvatar } from "@/components/floating-user-avatar"
-import InstallAppOnboardingModal from "@/components/install-app-onboarding-modal"
 import PermissionsOnboardingModal from "@/components/permissions-onboarding-modal"
 import TermsAcceptanceModal from "@/components/legal/terms-acceptance-modal"
 import { SidebarProvider } from "@/components/ui/sidebar"
@@ -47,16 +46,11 @@ export function AppShell({ children, variant = "sidebar" }: Props) {
 	)
 }
 
-/** The terms come first: the other onboarding prompts wait until they're accepted. */
+/** The terms come first: the notifications prompt waits until they're accepted. */
 function OnboardingModals({ mustAcceptTerms }: { mustAcceptTerms: boolean }) {
 	if (mustAcceptTerms) {
 		return <TermsAcceptanceModal />
 	}
 
-	return (
-		<>
-			<InstallAppOnboardingModal />
-			<PermissionsOnboardingModal />
-		</>
-	)
+	return <PermissionsOnboardingModal />
 }

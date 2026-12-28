@@ -1,7 +1,6 @@
 import { Bell } from "lucide-react"
 import { useEffect, useRef, useState } from "react"
 import { useQueryClient } from "@tanstack/react-query"
-import { useIsInstallStepSettled } from "@/components/install-app-onboarding-modal"
 import { Button } from "@/components/ui/button"
 import {
 	Dialog,
@@ -33,7 +32,6 @@ export default function PermissionsOnboardingModal() {
 	const queryClient = useQueryClient()
 	const { isSupported, permission, subscribe } = usePushNotifications()
 	const { isInstalled } = usePwaInstall()
-	const installStepSettled = useIsInstallStepSettled()
 
 	const [open, setOpen] = useState(false)
 	const [processing, setProcessing] = useState(false)
@@ -56,7 +54,6 @@ export default function PermissionsOnboardingModal() {
 		if (
 			!auth ||
 			wasDismissedThisSession() ||
-			!installStepSettled ||
 			// Only ask once the app is actually installed and running
 			// standalone — never prompt for this in a regular browser tab.
 			!isInstalled
@@ -81,14 +78,7 @@ export default function PermissionsOnboardingModal() {
 		}
 
 		setOpen(true)
-	}, [
-		auth,
-		onboardedAt,
-		isSupported,
-		permission,
-		installStepSettled,
-		isInstalled,
-	])
+	}, [auth, onboardedAt, isSupported, permission, isInstalled])
 
 	async function handleEnable() {
 		setProcessing(true)
